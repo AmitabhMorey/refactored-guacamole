@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDF to JPG Converter - High Quality Batch Conversion</title>
+    <meta name="description" content="Convert multiple PDF files to high-quality JPG images and download as ZIP">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="6" width="22" height="30" rx="2" stroke="#2563eb" stroke-width="2.5" fill="none" />
+                    <path d="M10 14 L32 14" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M10 20 L32 20" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M10 26 L24 26" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round" />
+                    <circle cx="34" cy="32" r="8" fill="#2563eb" />
+                    <path d="M34 28 L34 36 M30 32 L38 32" stroke="white" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </div>
+            <h1>PDF to JPG Converter</h1>
+            <p class="subtitle">Convert multiple PDFs to high-quality images in seconds</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                            <polyline points="17 8 12 3 7 8"></polyline>
+                            <line x1="12" y1="3" x2="12" y2="15"></line>
+                        </svg>
+                    </div>
+                    <h2>Drop PDF files here</h2>
+                    <p>or click to browse</p>
+                    <p class="file-limit">Upload up to 20 PDF files</p>
+                    <input type="file" id="fileInput" accept=".pdf" multiple hidden>
+                </div>
+
+                <div class="file-list" id="fileList" style="display: none;">
+                    <div class="file-list-header">
+                        <h3>Selected Files</h3>
+                        <button class="btn-clear" id="clearBtn">Clear All</button>
+                    </div>
+                    <div class="files-container" id="filesContainer"></div>
+                </div>
+            </section>
+
+            <!-- Conversion Section -->
+            <section class="conversion-section" id="conversionSection" style="display: none;">
+                <div class="conversion-header">
+                    <h2>Converting PDFs</h2>
+                    <div class="overall-progress">
+                        <div class="progress-info">
+                            <span id="progressText">0 of 0 files converted</span>
+                            <span id="progressPercent">0%</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="overallProgress"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="conversion-list" id="conversionList"></div>
+            </section>
+
+            <!-- Download Section -->
+            <section class="download-section" id="downloadSection" style="display: none;">
+                <div class="success-icon">
+                    <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                </div>
+                <h2>Conversion Complete!</h2>
+                <p class="download-info">Your images are ready to download</p>
+                <div class="download-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="totalFiles">0</span>
+                        <span class="stat-label">PDFs Converted</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="totalImages">0</span>
+                        <span class="stat-label">Images Created</span>
+                    </div>
+                </div>
+                <button class="btn-download" id="downloadBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Download ZIP
+                </button>
+                <button class="btn-secondary" id="convertMoreBtn">Convert More Files</button>
+            </section>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons" id="actionButtons" style="display: none;">
+                <button class="btn-primary" id="convertBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 3 21 3 21 8"></polyline>
+                        <line x1="4" y1="20" x2="21" y2="3"></line>
+                        <polyline points="21 16 21 21 16 21"></polyline>
+                        <line x1="15" y1="15" x2="21" y2="21"></line>
+                        <line x1="4" y1="4" x2="9" y2="9"></line>
+                    </svg>
+                    Convert to JPG
+                </button>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>High-quality conversion • Privacy-focused • No server upload</p>
+        </footer>
+    </div>
+
+    <!-- PDF.js and JSZip Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
