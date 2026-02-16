@@ -1,1 +1,0 @@
-A professional, privacy-focused web tool for converting multiple PDF files to high-quality JPG images. Features batch processing (up to 20 PDFs), drag-and-drop interface, real-time progress tracking, and ZIP export. 100% client-side processing - your files never leave your device.
